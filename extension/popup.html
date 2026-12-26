@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Ahead</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7"/><path d="M6.5 16.5v-4m5.5 4v-7m5.5 7v-10" /></svg>Ahead</h1>
+  <span id="status" role="status">Checking</span>
+</header>
+<aside id="setup" hidden>
+  <h2>Buffer ahead on YouTube</h2>
+  <p>Ahead uses the video ID, player controls and incoming audio and video in this tab to load more while you watch or pause.</p>
+  <p>Processing stays on your device. Seeking ahead can affect YouTube history and resume points, and uses extra data and memory.</p>
+  <button type="button" id="enable">Enable on YouTube</button>
+</aside>
+<main hidden>
+  <section aria-label="Buffer">
+    <div class="summary"><div><strong id="count"></strong> ahead</div><span id="target"></span></div>
+    <div id="track" role="progressbar" aria-label="Buffer filled" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+  </section>
+  <dl>
+    <div>
+      <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path id="play" d="M10 8v8l6-4z"/></svg><span id="state"></span></dt>
+      <dd id="position"></dd>
+    </div>
+    <div>
+      <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM8 10v4m4-4v4m4-4v4"/></svg>Loaded to</dt>
+      <dd id="edge"></dd>
+    </div>
+    <div>
+      <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/></svg>Video quality</dt>
+      <dd id="quality"></dd>
+    </div>
+  </dl>
+</main>
+<footer><p id="note">Checking this tab…</p></footer>
+<script src="popup.js"></script>
+</body>
+</html>
